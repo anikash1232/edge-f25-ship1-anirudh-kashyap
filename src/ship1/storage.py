@@ -52,12 +52,20 @@ def save_entries(data: List[Dict]) -> None:
 
 def add_entry(text: str) -> None:
     """Insert a new entry at the start of the list with current timestamp."""
-    # TODO: Implement enhanced timestamp formatting
-    # - Use time.strftime("%Y-%m-%d %H:%M:%S", time.localtime()) for readable format
-    # - Create new_entry dict with "t" (timestamp) and "v" (text) keys
-    # - Insert at beginning of entries list (newest first)
-    # - Save the updated entries
-    raise NotImplementedError
+    # Get current entries
+    entries = load_entries()
+    
+    # Create timestamp in readable format
+    timestamp = time.strftime("%Y-%m-%d %H:%M:%S", time.localtime())
+    
+    # Create new entry dict with timestamp and text
+    new_entry = {"t": timestamp, "v": text}
+    
+    # Insert at beginning of entries list (newest first)
+    entries.insert(0, new_entry)
+    
+    # Save the updated entries
+    save_entries(entries)
 
 def clear_entries() -> None:
     """Erase all entries (write an empty list)."""

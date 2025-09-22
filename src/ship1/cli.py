@@ -39,11 +39,9 @@ def main(argv=None):
         if not entries:
             print("(no entries yet)")
             return 0
-        # TODO: Update list command to show numbered entries with timestamps
-        # - Use enumerate(entries, 1) to get 1-based numbering
-        # - Format: "{i}. {e['t']} — {e['v']}"
-        for e in entries:
-            print(f"{e['t']} — {e['v']}")
+        # Show numbered entries with timestamps
+        for i, e in enumerate(entries, 1):
+            print(f"{i}. {e['t']} — {e['v']}")
         return 0
 
     if ns.cmd == "clear":
